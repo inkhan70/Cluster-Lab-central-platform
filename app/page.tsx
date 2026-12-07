@@ -187,6 +187,7 @@ export default function Dashboard() {
           <p className="app-meta"><code>{a.id}</code><span>{a.packageId ?? "No package ID"}</span></p>
           <p className="legal-row">{LEGAL_TYPES.map((t) => <span key={t} className={`status-badge legal-${a.legal?.[t] ?? "missing"}`}>{LEGAL_LABEL[t]}: {STATE_TEXT[a.legal?.[t] ?? "missing"]}</span>)}</p>
           <a className="button-link" href={`/apps/${a.id}/legal`}>Privacy &amp; terms</a>
+          <a className="button-link" href={`/apps/${a.id}/payments`}>Donations &amp; payouts</a>
           {canWrite && <button className={a.enabled ? "button-secondary" : ""} onClick={() => toggle(a)}>{a.enabled ? "Disable app" : "Enable app"}</button>}
         </article>)}</div>}
     </section>
