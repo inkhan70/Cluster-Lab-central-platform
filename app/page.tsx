@@ -134,6 +134,10 @@ export default function Dashboard() {
     try { await call(`/api/apps/${a.id}`, { method: "PATCH", body: JSON.stringify({ enabled: !a.enabled }) }); await load(); }
     catch (e) { setErr(String(e)); }
   };
+  const toggleDonations = async (a: AppRow) => {
+    try { await call(`/api/apps/${a.id}`, { method: "PATCH", body: JSON.stringify({ donationsEnabled: !a.donationsEnabled }) }); await load(); }
+    catch (e) { setErr(String(e)); }
+  };
   if (!user) return <main className="page-shell"><section className="login-card">
     <p className="eyebrow">CLUSTER LAB CENTRAL</p><h1>Admin dashboard</h1>
     <p className="mut">Sign in with your authorized Google account to manage registered apps.</p>
@@ -187,9 +191,13 @@ export default function Dashboard() {
           <p className="app-meta"><code>{a.id}</code><span>{a.packageId ?? "No package ID"}</span></p>
           <p className="legal-row">{LEGAL_TYPES.map((t) => <span key={t} className={`status-badge legal-${a.legal?.[t] ?? "missing"}`}>{LEGAL_LABEL[t]}: {STATE_TEXT[a.legal?.[t] ?? "missing"]}</span>)}</p>
           <a className="button-link" href={`/apps/${a.id}/legal`}>Privacy &amp; terms</a>
-          <p className="app-meta"><span className={`status-badge ${a.donationsEnabled ? "is-enabled" : "is-disabled"}`}>Donations: {a.donationsEnabled ? "On" : "Off"}</span></p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="app-meta"><span className={`status-badge ${a.donationsEnabled ? "is-enabled" : "is-disabled"}`}>Donations: {a.donationsEnabled ? "On" : "Off"}</span></p>
+            {canWrite && <button className={a.donationsEnabled ? "button-secondary" : ""} onClick={() => toggleDonations(a)}>{a.donationsEnabled ? "Turn donations off" : "Turn donations on"}</button>}
+          </div>
+          {a.donationsEnabled && !a.enabled && <p className="field-hint">The public donation page stays hidden until the app is enabled.</p>}
           <a className="button-link" href={`/apps/${a.id}/payments`}>Donations &amp; payouts</a>
-          {a.donationsEnabled && <a className="button-link" href={`/support/${a.id}`}>Public donation page</a>}
+          {a.donationsEnabled ? <a className="button-link" href={`/support/${a.id}`}>Public donation page</a> : <p className="field-hint">Turn donations on to publish a public donation page for this app.</p>}
           {canWrite && <button className={a.enabled ? "button-secondary" : ""} onClick={() => toggle(a)}>{a.enabled ? "Disable app" : "Enable app"}</button>}
         </article>)}</div>}
     </section>
