@@ -147,7 +147,10 @@ export default function Dashboard() {
   return <main className="page-shell">
     <header className="page-header">
       <div><p className="eyebrow">CLUSTER LAB CENTRAL</p><h1>Admin dashboard</h1><p className="mut">Manage app registrations, rollout status, and access activity.</p></div>
-      <button className="button-secondary" onClick={() => signOut(auth())}>Sign out</button>
+      <div className="flex flex-wrap items-center gap-3">
+        <a className="button-secondary" href="#registered-apps">Manage donations</a>
+        <button className="button-secondary" onClick={() => signOut(auth())}>Sign out</button>
+      </div>
     </header>
     {err && <p role="alert" className="form-error">{err}</p>}
     {canWrite && <section className="card workflow-card" aria-labelledby="register-heading">
@@ -181,7 +184,7 @@ export default function Dashboard() {
       {seedError && <p className="form-error" role="alert">{seedError}</p>}
       {seedResult && <p className="success-message" role="status">{seedResult}</p>}
     </section>}
-    <section className="dashboard-section" aria-labelledby="apps-heading">
+    <section id="registered-apps" className="dashboard-section scroll-mt-6" aria-labelledby="apps-heading">
       <div className="section-heading"><div><p className="eyebrow">REGISTRY</p><h2 id="apps-heading">Registered apps</h2></div><button className="button-secondary" onClick={load} disabled={appsLoading}>{appsLoading ? "Refreshing…" : "Refresh"}</button></div>
       {appsLoading && !apps ? <p className="mut" role="status">Loading registered apps…</p> : appsError ?
         <div className="card" role="alert"><p>{appsError}</p><button onClick={load}>Retry loading apps</button>{appsError.includes("401") && <button className="button-secondary" onClick={() => signOut(auth())}>Sign out and sign in again</button>}</div> :
